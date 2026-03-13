@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Matemática Avanzada</title>
+    <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 Calculadora Matemática Avanzada</h1>
+            <p>Interpolación, Sistemas de Ecuaciones y Métodos Numéricos</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="interpolacion">Interpolación</button>
+            <button class="tab-button" data-tab="sistemas">Sistemas</button>
+            <button class="tab-button" data-tab="numericos">Numéricos</button>
+        </nav>
+
+        <!-- ==================== INTERPOLACIÓN ==================== -->
+        <div id="interpolacion" class="tab-content active">
+            <nav class="subtabs">
+                <button class="subtab-button active" data-subtab="lagrange">Lagrange</button>
+                <button class="subtab-button" data-subtab="newton">Newton</button>
+            </nav>
+
+            <!-- LAGRANGE -->
+            <div id="lagrange" class="subtab-content active">
+                <div class="method-section">
+                    <h2>Interpolación de Lagrange</h2>
+                    <p class="description">Ingresa puntos (x, y) para interpolar un valor usando la fórmula de Lagrange.</p>
+                    
+                    <div class="input-group">
+                        <label>Número de puntos (X, Y):</label>
+                        <input type="number" id="lagrange-points-count" min="2" value="3">
+                        <button onclick="loadInterpolacionScript(); generateLagrangeInputs()">Generar Campos</button>
+                    </div>
+
+                    <div id="lagrange-inputs" class="points-container-large"></div>
+
+                    <div class="input-group">
+                        <label>Valor de X a interpolar:</label>
+                        <input type="number" id="lagrange-x-value" placeholder="Ej: 2.5" step="any">
+                    </div>
+
+                    <button class="btn-calculate" onclick="loadInterpolacionScript(); calculateLagrange()">Calcular Lagrange</button>
+                    <div id="lagrange-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- NEWTON -->
+            <div id="newton" class="subtab-content">
+                <div class="method-section">
+                    <h2>Interpolación de Newton</h2>
+                    <p class="description">Ingresa puntos (x, y) para interpolar un valor usando diferencias divididas de Newton.</p>
+                    
+                    <div class="input-group">
+                        <label>Número de puntos (X, Y):</label>
+                        <input type="number" id="newton-points-count" min="2" value="3">
+                        <button onclick="loadInterpolacionScript(); generateNewtonInputs()">Generar Campos</button>
+                    </div>
+
+                    <div id="newton-inputs" class="points-container-large"></div>
+
+                    <div class="input-group">
+                        <label>Valor de X a interpolar:</label>
+                        <input type="number" id="newton-x-value" placeholder="Ej: 2.5" step="any">
+                    </div>
+
+                    <button class="btn-calculate" onclick="loadInterpolacionScript(); calculateNewton()">Calcular Newton</button>
+                    <div id="newton-result" class="result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SISTEMAS DE ECUACIONES ==================== -->
+        <div id="sistemas" class="tab-content">
+            <nav class="subtabs">
+                <button class="subtab-button active" data-subtab="sustitucion">Sustitución</button>
+                <button class="subtab-button" data-subtab="igualacion">Igualación</button>
+                <button class="subtab-button" data-subtab="reduccion">Reducción</button>
+                <button class="subtab-button" data-subtab="cramer">Cramer</button>
+                <button class="subtab-button" data-subtab="gauss">Gauss</button>
+            </nav>
+
+            <!-- SUSTITUCIÓN -->
+            <div id="sustitucion" class="subtab-content active">
+                <div class="method-section">
+                    <h2>Método de Sustitución</h2>
+                    <p class="description">Resuelve sistemas de ecuaciones despejando una variable.</p>
+                    
+                    <div class="equations-setup">
+                        <div class="setup-group">
+                            <label>Número de variables:</label>
+                            <input type="number" id="sust-variables" min="2" value="2">
+                            <button onclick="loadSistemasScript(); setupSustitucionVariables()">Configurar</button>
+                        </div>
+                        <div class="setup-group">
+                            <label>Número de ecuaciones:</label>
+                            <input type="number" id="sust-equations" min="1" value="2">
+                        </div>
+                    </div>
+
+                    <div id="sust-equations-container" class="equations-container"></div>
+
+                    <button class="btn-calculate" onclick="loadSistemasScript(); calculateSustitucion()">Resolver por Sustitución</button>
+                    <div id="sustitucion-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- IGUALACIÓN -->
+            <div id="igualacion" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de Igualación</h2>
+                    <p class="description">Despeja la misma variable de ambas ecuaciones e iguala.</p>
+                    
+                    <div class="equations-setup">
+                        <div class="setup-group">
+                            <label>Número de variables:</label>
+                            <input type="number" id="igua-variables" min="2" value="2">
+                            <button onclick="loadSistemasScript(); setupIgualacionVariables()">Configurar</button>
+                        </div>
+                        <div class="setup-group">
+                            <label>Número de ecuaciones:</label>
+                            <input type="number" id="igua-equations" min="1" value="2">
+                        </div>
+                    </div>
+
+                    <div id="igua-equations-container" class="equations-container"></div>
+
+                    <button class="btn-calculate" onclick="loadSistemasScript(); calculateIgualacion()">Resolver por Igualación</button>
+                    <div id="igualacion-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- REDUCCIÓN -->
+            <div id="reduccion" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de Reducción</h2>
+                    <p class="description">Multiplica ecuaciones para eliminar variables.</p>
+                    
+                    <div class="equations-setup">
+                        <div class="setup-group">
+                            <label>Número de variables:</label>
+                            <input type="number" id="red-variables" min="2" value="2">
+                            <button onclick="loadSistemasScript(); setupReduccionVariables()">Configurar</button>
+                        </div>
+                        <div class="setup-group">
+                            <label>Número de ecuaciones:</label>
+                            <input type="number" id="red-equations" min="1" value="2">
+                        </div>
+                    </div>
+
+                    <div id="red-equations-container" class="equations-container"></div>
+
+                    <button class="btn-calculate" onclick="loadSistemasScript(); calculateReduccion()">Resolver por Reducción</button>
+                    <div id="reduccion-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- CRAMER -->
+            <div id="cramer" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de Cramer</h2>
+                    <p class="description">Utiliza determinantes para resolver sistemas.</p>
+                    
+                    <div class="equations-setup">
+                        <div class="setup-group">
+                            <label>Número de variables:</label>
+                            <input type="number" id="cram-variables" min="2" value="2">
+                            <button onclick="loadSistemasScript(); calculateCramer()">Configurar</button>
+                        </div>
+                        <div class="setup-group">
+                            <label>Número de ecuaciones:</label>
+                            <input type="number" id="cram-equations" min="1" value="2">
+                        </div>
+                    </div>
+
+                    <div id="cram-equations-container" class="equations-container"></div>
+
+                    <button class="btn-calculate" onclick="loadSistemasScript(); calculateCramer()">Resolver por Cramer</button>
+                    <div id="cramer-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- GAUSS -->
+            <div id="gauss" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de Gauss</h2>
+                    <p class="description">Reducción a matriz triangular superior.</p>
+                    
+                    <div class="equations-setup">
+                        <div class="setup-group">
+                            <label>Número de variables:</label>
+                            <input type="number" id="gau-variables" min="2" value="2">
+                            <button onclick="loadSistemasScript(); setupGaussVariables()">Configurar</button>
+                        </div>
+                        <div class="setup-group">
+                            <label>Número de ecuaciones:</label>
+                            <input type="number" id="gau-equations" min="1" value="2">
+                        </div>
+                    </div>
+
+                    <div id="gau-equations-container" class="equations-container"></div>
+
+                    <button class="btn-calculate" onclick="loadSistemasScript(); calculateGauss()">Resolver por Gauss</button>
+                    <div id="gauss-result" class="result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MÉTODOS NUMÉRICOS ==================== -->
+        <div id="numericos" class="tab-content">
+            <nav class="subtabs">
+                <button class="subtab-button active" data-subtab="biseccion">Bisección</button>
+                <button class="subtab-button" data-subtab="falsapos">Falsa Posición</button>
+                <button class="subtab-button" data-subtab="newton-raf">Newton-Raphson</button>
+                <button class="subtab-button" data-subtab="secante">Secante</button>
+                <button class="subtab-button" data-subtab="sucesiva">Sustitución Sucesiva</button>
+            </nav>
+
+            <!-- BISECCIÓN -->
+            <div id="biseccion" class="subtab-content active">
+                <div class="method-section">
+                    <h2>Método de Bisección</h2>
+                    <p class="description">Encuentra raíces dividiendo intervalos por la mitad.</p>
+                    
+                    <div class="input-group">
+                        <label>Función f(x): (ingresa como: x^2-4, sin(x), etc)</label>
+                        <input type="text" id="bisec-funcion" placeholder="Ej: x^2-4" value="x^2-4">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Límite inferior (a):</label>
+                        <input type="number" id="bisec-a" step="any" value="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Límite superior (b):</label>
+                        <input type="number" id="bisec-b" step="any" value="3">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tolerancia (error máximo):</label>
+                        <input type="number" id="bisec-tol" step="any" value="0.0001">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Iteraciones máximas:</label>
+                        <input type="number" id="bisec-iter" value="100">
+                    </div>
+
+                    <button class="btn-calculate" onclick="loadNumericosScript(); calculateBiseccion()">Resolver por Bisección</button>
+                    <div id="biseccion-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- FALSA POSICIÓN -->
+            <div id="falsapos" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de Falsa Posición</h2>
+                    <p class="description">Combina bisección con interpolación lineal.</p>
+                    
+                    <div class="input-group">
+                        <label>Función f(x):</label>
+                        <input type="text" id="falsa-funcion" placeholder="Ej: x^2-4" value="x^2-4">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Límite inferior (a):</label>
+                        <input type="number" id="falsa-a" step="any" value="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Límite superior (b):</label>
+                        <input type="number" id="falsa-b" step="any" value="3">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tolerancia:</label>
+                        <input type="number" id="falsa-tol" step="any" value="0.0001">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Iteraciones máximas:</label>
+                        <input type="number" id="falsa-iter" value="100">
+                    </div>
+
+                    <button class="btn-calculate" onclick="loadNumericosScript(); calculateFalsaPosicion()">Resolver por Falsa Posición</button>
+                    <div id="falsapos-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- NEWTON-RAPHSON -->
+            <div id="newton-raf" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de Newton-Raphson</h2>
+                    <p class="description">Utiliza la derivada para encontrar raíces rápidamente.</p>
+                    
+                    <div class="input-group">
+                        <label>Función f(x):</label>
+                        <input type="text" id="nraf-funcion" placeholder="Ej: x^2-4" value="x^2-4">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Derivada f'(x):</label>
+                        <input type="text" id="nraf-derivada" placeholder="Ej: 2*x" value="2*x">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Aproximación inicial (x0):</label>
+                        <input type="number" id="nraf-x0" step="any" value="2">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tolerancia:</label>
+                        <input type="number" id="nraf-tol" step="any" value="0.0001">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Iteraciones máximas:</label>
+                        <input type="number" id="nraf-iter" value="100">
+                    </div>
+
+                    <button class="btn-calculate" onclick="loadNumericosScript(); calculateNewtonRaphson()">Resolver por Newton-Raphson</button>
+                    <div id="newton-raf-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- SECANTE -->
+            <div id="secante" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de la Secante</h2>
+                    <p class="description">Similar a Newton-Raphson pero sin necesidad de la derivada.</p>
+                    
+                    <div class="input-group">
+                        <label>Función f(x):</label>
+                        <input type="text" id="sec-funcion" placeholder="Ej: x^2-4" value="x^2-4">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Primera aproximación (x0):</label>
+                        <input type="number" id="sec-x0" step="any" value="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Segunda aproximación (x1):</label>
+                        <input type="number" id="sec-x1" step="any" value="3">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tolerancia:</label>
+                        <input type="number" id="sec-tol" step="any" value="0.0001">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Iteraciones máximas:</label>
+                        <input type="number" id="sec-iter" value="100">
+                    </div>
+
+                    <button class="btn-calculate" onclick="loadNumericosScript(); calculateSecante()">Resolver por Secante</button>
+                    <div id="secante-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- SUSTITUCIÓN SUCESIVA -->
+            <div id="sucesiva" class="subtab-content">
+                <div class="method-section">
+                    <h2>Método de Sustitución Sucesiva (Punto Fijo)</h2>
+                    <p class="description">Encuentra x donde g(x) = x.</p>
+                    
+                    <div class="input-group">
+                        <label>Función g(x) (despeja de: x = g(x)):</label>
+                        <input type="text" id="sus-funcion" placeholder="Ej: (4/x)^0.5" value="(4/x)^0.5">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Aproximación inicial (x0):</label>
+                        <input type="number" id="sus-x0" step="any" value="2">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tolerancia:</label>
+                        <input type="number" id="sus-tol" step="any" value="0.0001">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Iteraciones máximas:</label>
+                        <input type="number" id="sus-iter" value="100">
+                    </div>
+
+                    <button class="btn-calculate" onclick="loadNumericosScript(); calculateSustitucionSucesiva()">Resolver por Sustitución Sucesiva</button>
+                    <div id="sucesiva-result" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Base -->
+    <script src="js/utils.js"></script>
+    <script src="js/core.js"></script>
+    
+    <!-- Scripts Modulares (se cargan bajo demanda) -->
+
+    <script>
+        // Funciones para cargar los módulos cuando se necesitan
+        let interpolacionLoaded = false;
+        let sistemasLoaded = false;
+        let numericosLoaded = false;
+
+        function loadInterpolacionScript() {
+            if (!interpolacionLoaded) {
+                const script = document.createElement('script');
+                script.src = 'js/interpolacion.js';
+                document.head.appendChild(script);
+                interpolacionLoaded = true;
+            }
+        }
+
+        function loadSistemasScript() {
+            if (!sistemasLoaded) {
+                const script = document.createElement('script');
+                script.src = 'js/sistemas.js';
+                document.head.appendChild(script);
+                sistemasLoaded = true;
+            }
+        }
+
+        function loadNumericosScript() {
+            if (!numericosLoaded) {
+                const script = document.createElement('script');
+                script.src = 'js/numericos.js';
+                document.head.appendChild(script);
+                numericosLoaded = true;
+            }
+        }
+    </script>
+</body>
+</html>
